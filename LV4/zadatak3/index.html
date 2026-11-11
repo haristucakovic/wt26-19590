@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zadatak 3 — Evidencija troškova</title>
+    <link rel="stylesheet" href="../stil.css">
+    <script src="evidencija.js" defer></script>
+</head>
+<body>
+    <h1>Evidencija troškova izleta</h1>
+    <form id="forma" novalidate>
+        <label for="naziv">Naziv troška</label>
+        <input id="naziv" name="naziv" type="text" required>
+        <label for="iznos">Iznos (KM, decimalna tačka)</label>
+        <input id="iznos" name="iznos" type="number" min="0" step="any" required>
+        <div class="dugmad"><button type="submit">Dodaj trošak</button></div>
+        <p id="greska" class="greska" role="alert"></p>
+    </form>
+    <p id="broj-stavki" aria-live="polite">Broj stavki: 3</p>
+    <table>
+        <caption>Troškovi izleta</caption>
+        <thead><tr><th scope="col">Naziv</th><th scope="col">Iznos (KM)</th></tr></thead>
+        <tbody id="stavke">
+            <tr><td>Prijevoz</td><td>15.00</td></tr>
+            <tr><td>Hrana</td><td>12.50</td></tr>
+            <tr><td>Voda</td><td>3.00</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Ukupno (KM)</th><td id="zbir" aria-live="polite">30.50</td></tr></tfoot>
+    </table>
+</body>
+</html>

@@ -1,0 +1,108 @@
+body {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #243029;
+    background-color: #f5f7f5;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, textarea, select {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 6px;
+}
+
+input, textarea {
+    width: 100%;
+}
+
+.dugmad {
+    margin-top: 16px;
+}
+
+.greska {
+    color: #a31818;
+    font-weight: bold;
+}
+
+#lista {
+    padding: 0;
+    list-style: none;
+}
+
+#lista li {
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #9aa79d;
+    background-color: white;
+    cursor: pointer;
+}
+
+#lista button {
+    margin: 6px 0 0 12px;
+}
+
+#lista .zavrsena {
+    background-color: #def0de;
+}
+
+.zavrsena .naziv {
+    text-decoration: line-through;
+}
+
+#pregled {
+    margin-top: 24px;
+    padding: 16px;
+    border: 2px solid;
+}
+
+#pregled.informacija {
+    color: #16446a;
+    background-color: #e8f3ff;
+}
+
+#pregled.upozorenje {
+    color: #724000;
+    background-color: #fff3d5;
+}
+
+#pregled-tekst {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#pregled-naslov, td {
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #9aa79d;
+    padding: 10px;
+    text-align: left;
+}
+
+thead, tfoot {
+    background-color: #def0de;
+}
