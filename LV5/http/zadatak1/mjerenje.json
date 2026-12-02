@@ -1,0 +1,21 @@
+{
+    "pocetak": "2026-12-02T10:16:28.342000+01:00",
+    "brojZahtjeva": 54,
+    "brojOdgovora": 53,
+    "prviOdgovor": {
+        "url": "https://etf.unsa.ba/",
+        "status": 200,
+        "received": 130
+    },
+    "posljednjiOdgovor": {
+        "url": "https://etf.unsa.ba/favicon-32x32.png?v=f1b90394687a16499b6977e5578890d6",
+        "status": 200,
+        "received": 6052
+    },
+    "neuspjeliZahtjevi": [
+        {
+            "url": "https://fonts.googleapis.com/css?family=Lato,Roboto&display=swap",
+            "error": "net::ERR_BLOCKED_BY_ORB"
+        }
+    ]
+}

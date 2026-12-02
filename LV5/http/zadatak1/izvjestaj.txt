@@ -1,0 +1,97 @@
+LV5 - HTTP protokol, zadatak 1
+
+Stranica: https://etf.unsa.ba/
+Mjerenje: 2.12.2026. u 10:16 po vremenu Europe/Sarajevo.
+Preglednik: Chromium 158.0.8127.18, headless, novi profil bez prethodnog keša.
+Zahtjevi i odgovori sačuvani su u etf.har, a tijelo odabranog odgovora u slika.png.
+
+a) Za otvaranje stranice koristi se GET. Glavni dokument vraćen je sa statusom 200 preko HTTP/2.
+
+b) Vrijeme se računa od početka otvaranja stranice do dolaska zaglavlja odgovora.
+Prvi odgovor stigao je nakon 130 ms za https://etf.unsa.ba/.
+Posljednji odgovor stigao je nakon 6052 ms za https://etf.unsa.ba/favicon-32x32.png?v=f1b90394687a16499b6977e5578890d6.
+Mjerenje je završeno nakon učitavanja stranice i prestanka mrežne aktivnosti. Rezultati zavise od veze, servera i keša. Vremenske oznake su u mjerenje.json, a trajanja pojedinačnih zahtjeva u etf.har.
+
+c) Slika: https://etf.unsa.ba/c25a3f4e5c2e904125f32a691b061303.png
+Zahtjev: GET. Odgovor: HTTP/2 200.
+Veličina tijela odgovora je 455362 bajta, što odgovara zaglavlju content-length i veličini datoteke slika.png. Ovo je veličina tijela bez zaglavlja i protokolskog prenosa.
+
+Zaglavlja zahtjeva, uključujući HTTP/2 pseudozaglavlja:
+
+:authority: etf.unsa.ba
+Odredišni server; u HTTP/2 ima ulogu zaglavlja Host.
+
+:method: GET
+Metoda kojom se traži slika.
+
+:path: /c25a3f4e5c2e904125f32a691b061303.png
+Putanja tražene slike na serveru.
+
+:scheme: https
+Koristi se šifrovana HTTPS veza.
+
+accept: image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8
+Formati koje preglednik prihvata; q=0.8 označava manji prioritet za ostale tipove.
+
+accept-encoding: gzip, deflate, br, zstd
+Podržani načini kompresije: gzip, deflate, Brotli i Zstandard.
+
+accept-language: bs-BA
+Preferirani jezik je bosanski za Bosnu i Hercegovinu.
+
+priority: i
+Oznaka i dozvoljava inkrementalnu isporuku resursa.
+
+referer: https://etf.unsa.ba/
+Stranica sa koje je pokrenut zahtjev za sliku.
+
+sec-ch-ua: "Not.A/Brand";v="24", "Chromium";v="158"
+Informacije o porodici i glavnoj verziji preglednika.
+
+sec-ch-ua-mobile: ?0
+Klijent nije mobilni preglednik.
+
+sec-ch-ua-platform: "Linux"
+Operativni sistem klijenta.
+
+sec-fetch-dest: image
+Namjena zahtjeva je učitavanje slike.
+
+sec-fetch-mode: no-cors
+Režim učitavanja resursa je no-cors.
+
+sec-fetch-site: same-origin
+Stranica i slika imaju isti origin.
+
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+Identifikacija preglednika, njegovog mehanizma i operativnog sistema.
+
+Zaglavlja odgovora:
+
+accept-ranges: bytes
+Server podržava zahtjeve za dijelove resursa izražene u bajtovima.
+
+cache-control: no-store, no-cache, must-revalidate
+no-store zabranjuje pohranjivanje odgovora. no-cache zahtijeva provjeru prije ponovne upotrebe, a must-revalidate zabranjuje korištenje zastarjelog odgovora bez provjere.
+
+content-length: 455362
+Veličina tijela odgovora u bajtovima.
+
+content-type: image/png
+Tijelo odgovora je PNG slika.
+
+date: Wed, 02 Dec 2026 09:16:28 GMT
+Vrijeme generisanja odgovora, izraženo u GMT.
+
+etag: "675021b5-6f2c2"
+Identifikator verzije slike za uslovne zahtjeve i provjeru keša.
+
+last-modified: Wed, 04 Dec 2024 09:32:37 GMT
+Vrijeme posljednje izmjene slike na serveru.
+
+server: nginx/1.24.0
+Serverski softver i njegova verzija.
+
+d) Preglednik je naveden u zaglavlju user-agent. HeadlessChrome/158.0.0.0 označava Chromium pokrenut bez grafičkog prozora. Dodatne informacije daju sec-ch-ua zaglavlja.
+
+e) Ukupno su upućena 54 zahtjeva. Zabilježena su 53 odgovora. Jedan zahtjev za Google Fonts CSS blokiran je u pregledniku sa net::ERR_BLOCKED_BY_ORB; i on se računa u ukupan broj upućenih zahtjeva.

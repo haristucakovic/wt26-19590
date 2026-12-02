@@ -1,0 +1,57 @@
+LV5 - Postman, zadatak 2
+
+Dokumentacija: https://developer.themoviedb.org/reference/search-movie
+Metoda: GET
+URL: https://api.themoviedb.org/3/search/movie
+Parametri: api_key je ključ za autentifikaciju; query je tekst pretrage, ovdje Star Wars.
+Prema dokumentaciji query je obavezan. Dodatni opcionalni parametri uključuju language, page, include_adult, year, primary_release_year i region.
+
+Zahtjev je sačuvan u tmdb.postman_collection.json i poslan kroz Postman Newman. Stvarni odgovor, zaglavlja i vrijeme nalaze se u odgovor.json.
+
+Za dobijanje vlastitog ključa potreban je TMDB račun i zahtjev za API pristup u postavkama računa. Ključ nije dostavljen, pa je zahtjev poslan s praznom vrijednošću api_key. Registracija i uspješna autorizovana pretraga ostaju nedovršene. U Postman okruženju treba postaviti varijablu api_key na vlastiti ključ i ponoviti zahtjev.
+
+Datum mjerenja: 2.12.2026. u 10:17 po vremenu Europe/Sarajevo.
+
+a) Zaglavlja odgovora i njihovo značenje:
+
+Content-Type: application/json; charset=utf-8
+Tijelo odgovora je JSON kodiran u UTF-8.
+
+Transfer-Encoding: chunked
+Tijelo odgovora prenosi se u dijelovima, bez unaprijed navedene ukupne dužine.
+
+Connection: keep-alive
+Veza može ostati otvorena za naredne zahtjeve.
+
+Date: Wed, 02 Dec 2026 09:17:25 GMT
+Vrijeme generisanja odgovora u GMT.
+
+Server: openresty
+Serverski softver koji je poslužio odgovor.
+
+Cache-Control: public, max-age=300
+Odgovor je označen kao podoban za zajednički keš, sa svježinom od 300 sekundi.
+
+X-Cache: Error from cloudfront
+CloudFront označava ovaj odgovor kao grešku.
+
+Via: 1.1 23e907ff6b79ce55a7f547e682506202.cloudfront.net (CloudFront)
+Odgovor je prošao kroz CloudFront posrednika koristeći HTTP/1.1.
+
+X-Amz-Cf-Pop: FRA60-P14
+Oznaka CloudFront lokacije koja je obradila zahtjev.
+
+Alt-Svc: h3=":443"; ma=86400
+Server oglašava dostupnost HTTP/3 na portu 443, sa važenjem informacije od 86400 sekundi.
+
+X-Amz-Cf-Id: lGgwhj6DcvjGVhPBPvpXaDPs-a0qNvW2pEvdr6G5Ucq7jmzf-kQELg==
+Identifikator CloudFront zahtjeva za praćenje i dijagnostiku.
+
+Vary: Origin
+Keš treba razlikovati odgovore prema vrijednosti zaglavlja Origin u zahtjevu.
+
+b) Statusni kod: 401 Unauthorized. Zahtjev nije autorizovan jer nije naveden važeći API ključ. Tijelo odgovora sadrži status_code 7, success false i poruku "Invalid API key: You must be granted a valid key."
+
+c) Vrijeme odgovora: 362 ms, izmjereno u Postman Newman izvršavanju.
+
+d) Tip sadržaja odgovora: application/json; charset=utf-8.

@@ -1,0 +1,31 @@
+{
+    "info": {
+        "name": "LV5 - Pretraga filmova",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        { "key": "api_key", "value": "", "type": "string" }
+    ],
+    "item": [
+        {
+            "name": "Pretraga filmova - Star Wars",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "https://api.themoviedb.org/3/search/movie?api_key={{api_key}}&query=Star%20Wars",
+                    "protocol": "https",
+                    "host": ["api", "themoviedb", "org"],
+                    "path": ["3", "search", "movie"],
+                    "query": [
+                        { "key": "api_key", "value": "{{api_key}}" },
+                        { "key": "query", "value": "Star Wars" }
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
