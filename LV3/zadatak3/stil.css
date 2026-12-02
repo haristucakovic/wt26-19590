@@ -1,0 +1,20 @@
+table {
+    border-collapse: collapse;
+    font-family: sans-serif;
+}
+
+th, td {
+    border: 1px solid black;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+}
+
+th {
+    background-color: #CCCCCC;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) td {
+    background-color: #FFF2CC;
+}
