@@ -7,14 +7,13 @@ Parametri: api_key je ključ za autentifikaciju; query je tekst pretrage, ovdje 
 Prema dokumentaciji query je obavezan. Dodatni opcionalni parametri uključuju language, page, include_adult, year, primary_release_year i region.
 
 Zahtjev je sačuvan u tmdb.postman_collection.json i poslan kroz Postman Newman. Stvarni odgovor, zaglavlja i vrijeme nalaze se u odgovor.json.
+Za autentifikaciju je korišten dostavljeni API ključ. U kolekciji je predstavljen varijablom api_key, bez čuvanja njegove vrijednosti.
 
-Za dobijanje vlastitog ključa potreban je TMDB račun i zahtjev za API pristup u postavkama računa. Ključ nije dostavljen, pa je zahtjev poslan s praznom vrijednošću api_key. Registracija i uspješna autorizovana pretraga ostaju nedovršene. U Postman okruženju treba postaviti varijablu api_key na vlastiti ključ i ponoviti zahtjev.
-
-Datum mjerenja: 2.12.2026. u 10:17 po vremenu Europe/Sarajevo.
+Datum mjerenja: 02.12.2026. u 12:10:00 po vremenu Europe/Sarajevo.
 
 a) Zaglavlja odgovora i njihovo značenje:
 
-Content-Type: application/json; charset=utf-8
+Content-Type: application/json;charset=utf-8
 Tijelo odgovora je JSON kodiran u UTF-8.
 
 Transfer-Encoding: chunked
@@ -23,35 +22,51 @@ Tijelo odgovora prenosi se u dijelovima, bez unaprijed navedene ukupne dužine.
 Connection: keep-alive
 Veza može ostati otvorena za naredne zahtjeve.
 
-Date: Wed, 02 Dec 2026 09:17:25 GMT
+Date: Wed, 02 Dec 2026 11:10:00 GMT
 Vrijeme generisanja odgovora u GMT.
+
+ETag: W/"91172942d99e385f3ab6b036c3291593eb8fd402eb17a4d86d2d3dac61fa0f0a"
+Slabi identifikator verzije odgovora (prefiks W/) za provjeru keša i uslovne zahtjeve.
+
+x-az: us-east-1c
+Nestandardna oznaka serverske infrastrukture; naziv i vrijednost upućuju na zonu dostupnosti us-east-1c.
 
 Server: openresty
 Serverski softver koji je poslužio odgovor.
 
-Cache-Control: public, max-age=300
-Odgovor je označen kao podoban za zajednički keš, sa svježinom od 300 sekundi.
+X-Gateway-Cache-Status: HIT
+HIT označava da je odgovor pronađen u kešu serverskog gatewaya.
 
-X-Cache: Error from cloudfront
-CloudFront označava ovaj odgovor kao grešku.
+x-task-id: 99bcf0e18d234fefa061740b78f1e27f
+Nestandardni serverski identifikator; prema nazivu služi za identifikaciju zadatka koji obrađuje zahtjev.
 
-Via: 1.1 23e907ff6b79ce55a7f547e682506202.cloudfront.net (CloudFront)
+Cache-Control: public, max-age=15589
+Odgovor se može čuvati i u zajedničkom kešu; ostaje svjež 15589 sekundi.
+
+Content-Encoding: gzip
+Tijelo je tokom prenosa kompresovano gzip algoritmom. Snimljeni JSON prikazuje dekompresovan sadržaj.
+
+X-Cache: Miss from cloudfront
+Miss from cloudfront označava da odgovor nije pronađen u CloudFront kešu. Ovo je drugi sloj keša u odnosu na gateway.
+
+Via: 1.1 cc68b19bcd92c4253eb5b0efca585390.cloudfront.net (CloudFront)
 Odgovor je prošao kroz CloudFront posrednika koristeći HTTP/1.1.
 
-X-Amz-Cf-Pop: FRA60-P14
+X-Amz-Cf-Pop: VIE50-P4
 Oznaka CloudFront lokacije koja je obradila zahtjev.
 
 Alt-Svc: h3=":443"; ma=86400
 Server oglašava dostupnost HTTP/3 na portu 443, sa važenjem informacije od 86400 sekundi.
 
-X-Amz-Cf-Id: lGgwhj6DcvjGVhPBPvpXaDPs-a0qNvW2pEvdr6G5Ucq7jmzf-kQELg==
+X-Amz-Cf-Id: TTn3KrQs5E1ZjYrzJQSpqR3kR4U8zdEcAWr0yTXW65NUorp2H_wfPQ==
 Identifikator CloudFront zahtjeva za praćenje i dijagnostiku.
 
 Vary: Origin
 Keš treba razlikovati odgovore prema vrijednosti zaglavlja Origin u zahtjevu.
 
-b) Statusni kod: 401 Unauthorized. Zahtjev nije autorizovan jer nije naveden važeći API ključ. Tijelo odgovora sadrži status_code 7, success false i poruku "Invalid API key: You must be granted a valid key."
+b) Statusni kod: 200 OK. Server je uspješno obradio autorizovani zahtjev za pretragu filmova.
+Tijelo odgovora sadrži page 1, total_results 182 i total_pages 10. Na prvoj stranici vraćeno je 20 rezultata. Prvi rezultat je Star Wars, id 11, sa datumom izlaska 1977-05-25.
 
-c) Vrijeme odgovora: 362 ms, izmjereno u Postman Newman izvršavanju.
+c) Vrijeme odgovora: 314 ms, izmjereno u Postman Newman izvršavanju.
 
-d) Tip sadržaja odgovora: application/json; charset=utf-8.
+d) Tip sadržaja odgovora: application/json;charset=utf-8.
