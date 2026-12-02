@@ -5,7 +5,6 @@ const greska = document.getElementById("greska");
 const stavke = document.getElementById("stavke");
 
 function zbirUFeninzima() {
-    // Zbir izvodimo iz stvarnih redova, bez zasebno sačuvanog ukupnog stanja.
     let zbir = 0;
     for (const red of stavke.rows) {
         zbir += Math.round(Number(red.cells[1].textContent) * 100);
@@ -35,7 +34,6 @@ forma.addEventListener("submit", function (dogadjaj) {
         return;
     }
 
-    // Novi red je na kraju tbody, neposredno prije reda sa zbirom u tfoot.
     const red = stavke.insertRow();
     red.insertCell().textContent = noviNaziv;
     red.insertCell().textContent = (feninga / 100).toFixed(2);

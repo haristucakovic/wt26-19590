@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zadatak 5 — Zapremina kugle</title>
+    <link rel="stylesheet" href="../stil.css">
+    <script src="kugla.js" defer></script>
+</head>
+<body>
+    <h1>Zapremina kugle</h1>
+    <form id="forma" novalidate>
+        <label for="poluprecnik">Poluprečnik (decimalna tačka)</label>
+        <input id="poluprecnik" name="poluprecnik" type="number" min="0" step="any" required>
+        <label for="zapremina">Zapremina</label>
+        <input id="zapremina" name="zapremina" type="text" value="0.0000" readonly>
+        <div class="dugmad"><button type="submit">Izračunaj</button></div>
+        <p id="greska" class="greska" role="alert"></p>
+    </form>
+</body>
+</html>

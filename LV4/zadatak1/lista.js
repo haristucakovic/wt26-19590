@@ -16,7 +16,6 @@ function azurirajSazetak() {
 }
 
 stavke.forEach(function (stavka) {
-    // Jedan događaj na stavci obrađuje i klik na njeno dugme.
     stavka.addEventListener("click", function () {
         postaviStanje(stavka, !stavka.classList.contains("zavrsena"));
         azurirajSazetak();

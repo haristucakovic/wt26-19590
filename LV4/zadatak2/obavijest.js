@@ -10,7 +10,6 @@ forma.addEventListener("submit", function (dogadjaj) {
     const noviNaslov = naslov.value.trim();
     const noviTekst = tekst.value.trim();
 
-    // Cijeli unos se provjerava prije promjene bilo kojeg dijela pregleda.
     if (noviNaslov === "" || noviTekst === "") {
         greska.textContent = "Unesite i naslov i tekst obavijesti.";
         return;

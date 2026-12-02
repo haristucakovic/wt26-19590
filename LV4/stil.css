@@ -106,3 +106,17 @@ th, td {
 thead, tfoot {
     background-color: #def0de;
 }
+
+.godina {
+    display: block;
+    border: 0;
+    padding: 6px 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+}
+
+.predmeti {
+    display: none;
+    margin-left: 24px;
+}
